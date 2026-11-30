@@ -23,7 +23,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Assemble Debug APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace --info
 
       - name: List generated APKs
         run: find . -name "*.apk" -type f -print
