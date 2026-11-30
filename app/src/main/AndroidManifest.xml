@@ -3,24 +3,19 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- SMS Permissions -->
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
 
-    <!-- Network Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
-    <!-- Contact Permissions -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
-    <!-- Foreground Service Permissions -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
-    <!-- Boot and Notification Permissions -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
@@ -44,14 +39,12 @@
             </intent-filter>
         </activity>
 
-        <!-- SMS Gateway Service -->
         <service
             android:name=".service.SmsGatewayService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- Automatic Boot Receiver -->
         <receiver
             android:name=".core.BootReceiver"
             android:enabled="true"
@@ -61,7 +54,6 @@
             </intent-filter>
         </receiver>
 
-        <!-- SMS Status Receiver -->
         <receiver
             android:name=".core.SmsStatusReceiver"
             android:enabled="true"
